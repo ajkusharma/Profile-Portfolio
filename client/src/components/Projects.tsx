@@ -1,88 +1,69 @@
-import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { Github } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+
+const work = [
+  {
+    metric: "300 TPS",
+    title: "Real-time digital payments platform",
+    context: "Volkswagen Group / CARIAD",
+    desc: "Event-driven payments across 7 European markets on AWS EKS, with fraud-detection triggers and ISO-compliant message routing that cut fraudulent transaction exposure by 18%.",
+    tags: ["Java", "Spring Boot", "Kafka", "AWS EKS", "Docker"],
+  },
+  {
+    metric: "20+ services",
+    title: "Underwriting monolith to domain services",
+    context: "Bank of America",
+    desc: "Decomposed an underwriting monolith into 20+ domain services with Kafka Streams workflows, taking deployments from 2 to 8 releases a month and reducing analyst review effort by 40%.",
+    tags: ["Java 17", "Spring Boot 3", "Kafka Streams", "GKE"],
+  },
+  {
+    metric: "35% faster",
+    title: "Incident diagnosis with a RAG pipeline",
+    context: "Bank of America",
+    desc: "A production LLM retrieval pipeline that cut incident diagnosis time by 35% for a 13-engineer team.",
+    tags: ["LangChain", "Pinecone", "OpenAI"],
+  },
+  {
+    metric: "30% lower cost",
+    title: "ERP modernisation with zero downtime",
+    context: "Fidelity Investments",
+    desc: "Retired 12+ legacy ERP components and migrated services to GCP Cloud Run and AWS EKS with Terraform and GitOps, cutting infrastructure cost by 30%.",
+    tags: ["Java 17", "GCP Cloud Run", "AWS EKS", "Terraform"],
+  },
+];
 
 export default function Projects() {
-  const projects = [
-    {
-      title: "FinTech Dashboard",
-      desc: "A comprehensive real-time analytics dashboard for banking transactions using React and D3.js. Features include live data streaming, fraud detection alerts, and report generation.",
-      tags: ["React", "D3.js", "WebSocket", "Spring Boot"],
-      image: "linear-gradient(135deg, #2F5D70 0%, #1E3F4E 100%)" // Abstract placeholder
-    },
-    {
-      title: "Enterprise Resource Planner",
-      desc: "Scalable ERP solution designed for supply chain management. Microservices architecture ensuring high availability and fault tolerance.",
-      tags: ["Java", "Microservices", "Kafka", "PostgreSQL"],
-      image: "linear-gradient(135deg, #3A6F84 0%, #2F5D70 100%)"
-    },
-    {
-      title: "Secure Auth Gateway",
-      desc: "Centralized authentication and authorization service implementing OAuth2 and OIDC protocols for enterprise-wide security.",
-      tags: ["OAuth2", "Security", "Java", "Redis"],
-      image: "linear-gradient(135deg, #1E2232 0%, #2F5D70 100%)"
-    }
-  ];
-
   return (
     <section id="projects" className="py-20 bg-muted/30">
       <div className="container px-4 md:px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight mb-4">Featured Projects</h2>
-            <p className="text-muted-foreground">
-              A selection of technical projects demonstrating expertise in full-stack development and system architecture.
-            </p>
-          </div>
-          <Button variant="outline" asChild>
+        <div className="max-w-3xl mx-auto text-center mb-12">
+          <h2 className="mb-4">Selected work</h2>
+          <p className="text-muted-foreground">
+            Four systems I architected or led, with the outcome each one delivered.
+          </p>
+          <Button variant="outline" className="mt-6" asChild>
             <a href="https://github.com/ajkusharma" target="_blank" rel="noopener noreferrer">
-              View all on GitHub <Github className="ml-2 w-4 h-4"/>
+              GitHub <Github className="ml-2 w-4 h-4" aria-hidden="true" />
             </a>
           </Button>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Card className="h-full flex flex-col overflow-hidden group">
-                <div 
-                  className="h-48 w-full transition-transform duration-500 group-hover:scale-105"
-                  style={{ background: project.image }}
-                >
-                  <div aria-hidden="true" className="w-full h-full flex items-center justify-center text-primary-foreground/15 text-6xl font-bold">
-                    {/* Placeholder visual */}
-                    &lt;/&gt;
-                  </div>
-                </div>
-                
-                <CardHeader>
-                  <CardTitle className="flex justify-between items-center">
-                    {project.title}
-                  </CardTitle>
-                </CardHeader>
-                
-                <CardContent className="flex-grow">
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                    {project.desc}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map(tag => (
-                      <Badge key={tag} variant="outline" className="font-mono text-xs">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {work.map((item) => (
+            <article key={item.title} className="flex flex-col border border-border bg-card p-6 md:p-8">
+              <p className="font-serif text-4xl text-primary md:text-5xl">{item.metric}</p>
+              <h3 className="mt-4 text-lg">{item.title}</h3>
+              <p className="mono-label mt-1 text-muted-foreground">{item.context}</p>
+              <p className="mt-4 flex-grow text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {item.tags.map((tag) => (
+                  <Badge key={tag} variant="outline" className="font-mono text-xs">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            </article>
           ))}
         </div>
       </div>

@@ -92,8 +92,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Email</h4>
-                  <a href="mailto:ajkusharma@gmail.com" className="text-muted-foreground hover:text-primary">
-                    ajkusharma@gmail.com
+                  <a href="mailto:ajaysharma006@gmail.com" className="text-muted-foreground hover:text-primary">
+                    ajaysharma006@gmail.com
                   </a>
                 </div>
               </div>
@@ -104,7 +104,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Location</h4>
-                  <span className="text-muted-foreground">India</span>
+                  <span className="text-muted-foreground">Jaipur, Rajasthan, India</span>
                 </div>
               </div>
             </div>

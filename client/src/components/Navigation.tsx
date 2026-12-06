@@ -107,7 +107,7 @@ export default function Navigation() {
                 <a href="https://www.linkedin.com/in/ajay-sharma-developer" target="_blank" rel="noopener noreferrer" aria-label="Ajay Sharma on LinkedIn"><Linkedin className="w-5 h-5"/></a>
               </Button>
               <Button variant="ghost" size="icon" asChild>
-                <a href="mailto:ajkusharma@gmail.com" aria-label="Email Ajay Sharma"><Mail className="w-5 h-5"/></a>
+                <a href="mailto:ajaysharma006@gmail.com" aria-label="Email Ajay Sharma"><Mail className="w-5 h-5"/></a>
               </Button>
             </div>
           </div>
