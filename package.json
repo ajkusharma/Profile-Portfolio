@@ -7,10 +7,12 @@
     "dev:client": "vite dev --port 5000",
     "dev": "NODE_ENV=development tsx server/index.ts",
     "build": "tsx script/build.ts",
+    "build:static": "tsx script/build.ts --static",
     "start": "NODE_ENV=production node dist/index.cjs",
     "check": "tsc",
-    "test": "npm run test:articles",
+    "test": "npm run test:articles && npm run test:functions",
     "test:articles": "playwright test && tsx --test tests/article-metadata.test.ts script/discovery.test.ts",
+    "test:functions": "tsx --test tests/contact-function.test.ts",
     "test:articles:browser": "playwright test",
     "test:articles:types": "tsc -p tests/tsconfig.json",
     "db:push": "drizzle-kit push"
