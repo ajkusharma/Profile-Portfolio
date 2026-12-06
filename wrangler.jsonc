@@ -16,5 +16,10 @@
   // Keep variables set in the Cloudflare dashboard (CONTACT_TO_EMAIL etc.) when this
   // file is deployed; otherwise `wrangler deploy` deletes any dashboard variable not listed here.
   "keep_vars": true,
+  // Where contact-form messages are sent. The Resend key is NOT stored here: add it as a
+  // Secret named RESEND_API_KEY in Cloudflare (Worker > Settings > Variables and Secrets).
+  "vars": {
+    "CONTACT_TO_EMAIL": "ajkusharma@gmail.com"
+  },
   "observability": { "enabled": true }
 }
