@@ -8,6 +8,7 @@
     "dev": "NODE_ENV=development tsx server/index.ts",
     "build": "tsx script/build.ts",
     "build:static": "tsx script/build.ts --static",
+    "deploy": "npm run build:static && wrangler deploy",
     "start": "NODE_ENV=production node dist/index.cjs",
     "check": "tsc",
     "test": "npm run test:articles && npm run test:functions",
@@ -106,7 +107,8 @@
     "tailwindcss": "^4.1.14",
     "tsx": "^4.20.5",
     "typescript": "5.6.3",
-    "vite": "^7.1.9"
+    "vite": "^7.1.9",
+    "wrangler": "^4.86.0"
   },
   "overrides": {
     "proxy-addr": "2.0.8"

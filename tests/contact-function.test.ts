@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
-import { handleContact, type Env } from "../functions/api/contact";
+import { handleContact, type Env } from "../worker/contact";
 
 const env: Env = { RESEND_API_KEY: "re_test_key" };
 const message = { name: "Test Visitor", email: "visitor@example.com", message: "A valid contact message." };
@@ -49,7 +49,9 @@ test("cross-site and unknown origins are rejected", async () => {
   const fetchStub = (async () => { throw new Error("must not be called"); }) as typeof fetch;
   assert.equal((await handleContact(request(message, { "Sec-Fetch-Site": "cross-site" }), env, fetchStub)).status, 403);
   assert.equal((await handleContact(request(message, { Origin: "https://evil.example" }), env, fetchStub)).status, 403);
-  assert.equal((await handleContact(request(message, { Origin: "https://ajkusharma-portfolio.pages.dev" }), env, accepted)).status, 202);
+  // Same-origin posts (e.g. a workers.dev preview) and listed extra origins are fine.
+  assert.equal((await handleContact(request(message, { Origin: "https://www.ajkusharma.com" }), env, accepted)).status, 202);
+  assert.equal((await handleContact(request(message, { Origin: "https://staging.example" }), { ...env, ALLOWED_ORIGINS: "https://staging.example" }, accepted)).status, 202);
 });
 
 test("oversized bodies are rejected", async () => {

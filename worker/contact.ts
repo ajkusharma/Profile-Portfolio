@@ -1,9 +1,9 @@
-// Cloudflare Pages Function: POST /api/contact
+// Contact form handler for POST /api/contact (called from worker/index.ts).
 // Validates the contact form and sends it to the site owner through Resend.
 // Required secret (Cloudflare dashboard): RESEND_API_KEY
 // Optional variables: CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL, ALLOWED_ORIGINS
 import { z } from "zod";
-import { contactSchema } from "../../shared/contact";
+import { contactSchema } from "../shared/contact";
 
 export interface Env {
   RESEND_API_KEY?: string;
@@ -19,7 +19,6 @@ const DEFAULT_TO = "ajkusharma@gmail.com";
 const DEFAULT_FROM = "onboarding@resend.dev";
 const MAX_BODY_BYTES = 16 * 1024;
 const DEFAULT_ORIGINS = ["https://ajkusharma.com", "https://www.ajkusharma.com"];
-const PAGES_DEV_ORIGIN = /^https:\/\/([a-z0-9-]+\.)?ajkusharma-portfolio\.pages\.dev$/;
 
 function json(body: unknown, status: number, extra: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), {
@@ -28,9 +27,10 @@ function json(body: unknown, status: number, extra: Record<string, string> = {})
   });
 }
 
-function originAllowed(origin: string, env: Env) {
+function originAllowed(origin: string, requestUrl: string, env: Env) {
   const extra = (env.ALLOWED_ORIGINS ?? "").split(",").map((value) => value.trim()).filter(Boolean);
-  return DEFAULT_ORIGINS.includes(origin) || extra.includes(origin) || PAGES_DEV_ORIGIN.test(origin);
+  // Same-origin posts are always fine (includes the workers.dev preview address).
+  return origin === new URL(requestUrl).origin || DEFAULT_ORIGINS.includes(origin) || extra.includes(origin);
 }
 
 export async function handleContact(
@@ -39,7 +39,7 @@ export async function handleContact(
   fetchImpl: typeof fetch = fetch,
 ): Promise<Response> {
   const origin = request.headers.get("Origin");
-  if (request.headers.get("Sec-Fetch-Site") === "cross-site" || (origin && !originAllowed(origin, env))) {
+  if (request.headers.get("Sec-Fetch-Site") === "cross-site" || (origin && !originAllowed(origin, request.url, env))) {
     return json({ message: "Please send your message from this website." }, 403);
   }
 
@@ -94,9 +94,3 @@ export async function handleContact(
     return json({ message: "We couldn't confirm your message was sent. Your text is still here; please try again." }, 503);
   }
 }
-
-export const onRequestPost = ({ request, env }: { request: Request; env: Env }) =>
-  handleContact(request, env);
-
-// Any other method (GET, PUT, ...) on /api/contact.
-export const onRequest = () => json({ message: "Method not allowed." }, 405, { Allow: "POST" });

@@ -35,8 +35,8 @@ const allowlist = [
   "zod-validation-error",
 ];
 
-// `--static` builds only the static site (for Cloudflare Pages); the contact form is
-// served by functions/api/contact.ts there, so the Express server is not needed.
+// `--static` builds only the static site (for Cloudflare); the contact form is
+// served by worker/index.ts there, so the Express server is not needed.
 const staticOnly = process.argv.includes("--static");
 
 async function buildAll() {
@@ -78,7 +78,7 @@ async function buildAll() {
   }
 
   if (staticOnly) {
-    // Cloudflare Pages serves 404.html with a real 404 status for unknown URLs;
+    // Cloudflare serves 404.html with a real 404 status for unknown URLs;
     // the client router then renders its Not Found page.
     await writeFile("dist/public/404.html", template);
     console.log("static build complete (server bundle skipped)");
