@@ -37,8 +37,8 @@ export default function Projects() {
             </p>
           </div>
           <Button variant="outline" asChild>
-            <a href="https://github.com" target="_blank" rel="noreferrer">
-              View All Github <Github className="ml-2 w-4 h-4"/>
+            <a href="https://github.com/ajkusharma" target="_blank" rel="noopener noreferrer">
+              View all on GitHub <Github className="ml-2 w-4 h-4"/>
             </a>
           </Button>
         </div>
@@ -57,7 +57,7 @@ export default function Projects() {
                   className="h-48 w-full transition-transform duration-500 group-hover:scale-105"
                   style={{ background: project.image }}
                 >
-                  <div className="w-full h-full flex items-center justify-center text-white/10 text-6xl font-bold">
+                  <div aria-hidden="true" className="w-full h-full flex items-center justify-center text-white/10 text-6xl font-bold">
                     {/* Placeholder visual */}
                     &lt;/&gt;
                   </div>
@@ -66,14 +66,6 @@ export default function Projects() {
                 <CardHeader>
                   <CardTitle className="flex justify-between items-center">
                     {project.title}
-                    <div className="flex gap-2">
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary">
-                        <Github className="w-4 h-4" />
-                      </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary">
-                        <ExternalLink className="w-4 h-4" />
-                      </Button>
-                    </div>
                   </CardTitle>
                 </CardHeader>
                 

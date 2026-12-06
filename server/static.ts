@@ -12,8 +12,9 @@ export function serveStatic(app: Express) {
 
   app.use(express.static(distPath));
 
-  // fall through to index.html if the file doesn't exist
+  // Unknown URLs get the SPA shell so the client renders its 404 page, but with
+  // a real 404 status so search engines don't index them as soft-404s.
   app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+    res.status(404).sendFile(path.resolve(distPath, "index.html"));
   });
 }

@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Card, CardContent } from "@/components/ui/card";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -88,29 +88,19 @@ export default function Contact() {
             <div className="space-y-6">
               <div className="flex items-start gap-4">
                 <div className="bg-primary/10 p-3 rounded-lg text-primary">
-                  <Mail className="w-6 h-6" />
+                  <Mail className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Email</h4>
-                  <a href="mailto:contact@ajay.dev" className="text-muted-foreground hover:text-primary">
-                    contact@ajay.dev
+                  <a href="mailto:ajkusharma@gmail.com" className="text-muted-foreground hover:text-primary">
+                    ajkusharma@gmail.com
                   </a>
                 </div>
               </div>
               
               <div className="flex items-start gap-4">
                 <div className="bg-primary/10 p-3 rounded-lg text-primary">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-1">Phone</h4>
-                  <span className="text-muted-foreground">+91 98765 43210</span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="bg-primary/10 p-3 rounded-lg text-primary">
-                  <MapPin className="w-6 h-6" />
+                  <MapPin className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Location</h4>

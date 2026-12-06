@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroBg from "@assets/generated_images/professional_developer_abstract_background_with_code_elements.png";
-import avatar from "@assets/generated_images/professional_developer_avatar_placeholder.png";
+import heroBg from "@assets/generated_images/professional_developer_abstract_background_with_code_elements.webp";
+import avatar from "@assets/generated_images/professional_developer_avatar_placeholder.webp";
 
 export default function Hero() {
   return (
@@ -10,9 +10,13 @@ export default function Hero() {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-background/90 z-10" />
-        <img 
-          src={heroBg} 
-          alt="Background" 
+        <img
+          src={heroBg}
+          alt=""
+          aria-hidden="true"
+          width={1024}
+          height={1024}
+          decoding="async"
           className="w-full h-full object-cover opacity-20"
         />
       </div>
@@ -55,7 +59,7 @@ export default function Hero() {
             </div>
 
             <div className="flex gap-6">
-              <a href="https://github.com" aria-label="GitHub" className="text-muted-foreground hover:text-primary transition-colors">
+              <a href="https://github.com/ajkusharma" target="_blank" rel="noopener noreferrer" aria-label="Ajay Sharma on GitHub" className="text-muted-foreground hover:text-primary transition-colors">
                 <Github className="w-6 h-6" />
               </a>
               <a
@@ -67,7 +71,7 @@ export default function Hero() {
               >
                 <Linkedin className="w-6 h-6" />
               </a>
-              <a href="mailto:contact@ajay.dev" aria-label="Email Ajay Sharma" className="text-muted-foreground hover:text-primary transition-colors">
+              <a href="mailto:ajkusharma@gmail.com" aria-label="Email Ajay Sharma" className="text-muted-foreground hover:text-primary transition-colors">
                 <Mail className="w-6 h-6" />
               </a>
             </div>
@@ -85,9 +89,12 @@ export default function Hero() {
               <div className="absolute inset-4 border-2 border-primary/10 rounded-full animate-[spin_15s_linear_infinite_reverse]" />
               
               <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-background shadow-2xl">
-                <img 
-                  src={avatar} 
-                  alt="Ajay Sharma" 
+                <img
+                  src={avatar}
+                  alt="Portrait of Ajay Sharma"
+                  width={768}
+                  height={768}
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
               </div>
