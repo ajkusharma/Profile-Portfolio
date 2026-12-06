@@ -10,19 +10,19 @@ export default function Projects() {
       title: "FinTech Dashboard",
       desc: "A comprehensive real-time analytics dashboard for banking transactions using React and D3.js. Features include live data streaming, fraud detection alerts, and report generation.",
       tags: ["React", "D3.js", "WebSocket", "Spring Boot"],
-      image: "linear-gradient(135deg, #1e293b 0%, #0f172a 100%)" // Abstract placeholder
+      image: "linear-gradient(135deg, #2F5D70 0%, #1E3F4E 100%)" // Abstract placeholder
     },
     {
       title: "Enterprise Resource Planner",
       desc: "Scalable ERP solution designed for supply chain management. Microservices architecture ensuring high availability and fault tolerance.",
       tags: ["Java", "Microservices", "Kafka", "PostgreSQL"],
-      image: "linear-gradient(135deg, #334155 0%, #1e293b 100%)"
+      image: "linear-gradient(135deg, #3A6F84 0%, #2F5D70 100%)"
     },
     {
       title: "Secure Auth Gateway",
       desc: "Centralized authentication and authorization service implementing OAuth2 and OIDC protocols for enterprise-wide security.",
       tags: ["OAuth2", "Security", "Java", "Redis"],
-      image: "linear-gradient(135deg, #475569 0%, #334155 100%)"
+      image: "linear-gradient(135deg, #1E2232 0%, #2F5D70 100%)"
     }
   ];
 
@@ -57,7 +57,7 @@ export default function Projects() {
                   className="h-48 w-full transition-transform duration-500 group-hover:scale-105"
                   style={{ background: project.image }}
                 >
-                  <div aria-hidden="true" className="w-full h-full flex items-center justify-center text-white/10 text-6xl font-bold">
+                  <div aria-hidden="true" className="w-full h-full flex items-center justify-center text-primary-foreground/15 text-6xl font-bold">
                     {/* Placeholder visual */}
                     &lt;/&gt;
                   </div>

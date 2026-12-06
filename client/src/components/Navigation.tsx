@@ -42,12 +42,17 @@ export default function Navigation() {
       )}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <a 
-          href="#" 
-          onClick={(e) => handleScrollTo(e, "#hero")} 
-          className="text-2xl font-bold font-mono tracking-tighter"
+        <a
+          href="#hero"
+          onClick={(e) => handleScrollTo(e, "#hero")}
+          className="flex items-center gap-3"
+          aria-label="Ajay Kumar Sharma, Solution Architect. Back to top"
         >
-          &lt;AjaySharma /&gt;
+          <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center bg-primary font-mono text-sm font-medium text-primary-foreground">
+            AS
+          </span>
+          <span className="text-lg font-medium tracking-tight">Ajay Kumar Sharma</span>
+          <span aria-hidden="true" className="mono-label hidden text-muted-foreground lg:inline">Solution Architect</span>
         </a>
 
         {/* Desktop Nav */}

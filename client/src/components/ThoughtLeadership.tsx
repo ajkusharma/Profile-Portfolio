@@ -16,13 +16,13 @@ const articleTopics = [
     number: "01",
     article: articles[0],
     icon: Layers3,
-    tone: "bg-sky-50 text-sky-800 border-sky-100",
+    tone: "bg-primary/10 text-primary border-primary/20",
   },
   {
     number: "02",
     article: articles[1],
     icon: Braces,
-    tone: "bg-indigo-50 text-indigo-800 border-indigo-100",
+    tone: "bg-primary/10 text-primary border-primary/20",
   },
 ];
 

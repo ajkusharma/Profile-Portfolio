@@ -4,7 +4,7 @@ import { Code, Server, Layout, Database } from "lucide-react";
 
 export default function About() {
   const stats = [
-    { label: "Years Experience", value: "14+" },
+    { label: "Years Experience", value: "16+" },
     { label: "Projects Completed", value: "50+" },
     { label: "Companies", value: "4" },
   ];

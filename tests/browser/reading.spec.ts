@@ -88,11 +88,11 @@ for (const article of articles) {
 
 test("unknown article slugs never render a known article, including after SPA navigation", async ({ page }) => {
   await page.goto("/articles/not-a-real-article");
-  await expect(page.getByRole("heading", { name: "404 Page Not Found" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   await expect(page.locator(".article-shell")).toHaveCount(0);
   await expectMetadata(page);
   await page.reload();
-  await expect(page.getByRole("heading", { name: "404 Page Not Found" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
 
   await page.goto(articlePath(articles[0]));
   await expectReader(page, articles[0]);
@@ -101,7 +101,7 @@ test("unknown article slugs never render a known article, including after SPA na
     window.history.pushState(null, "", "/articles/not-a-real-article");
     window.dispatchEvent(new PopStateEvent("popstate"));
   });
-  await expect(page.getByRole("heading", { name: "404 Page Not Found" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   await expect(page.locator(".article-shell")).toHaveCount(0);
   await expectMetadata(page);
 });
