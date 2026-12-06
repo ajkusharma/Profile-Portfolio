@@ -4,7 +4,7 @@ import { Code, Server, Layout, Database } from "lucide-react";
 
 export default function About() {
   const stats = [
-    { label: "Years Experience", value: "16+" },
+    { label: "Years of Overall Experience", value: "16+" },
     { label: "Projects Completed", value: "50+" },
     { label: "Companies", value: "4" },
   ];
@@ -43,7 +43,7 @@ export default function About() {
         >
           <h2 className="text-3xl font-bold tracking-tight mb-4">About Me</h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            I am a seasoned Senior Developer with over a decade of hands-on experience in the software industry. 
+            I am a seasoned Senior Developer with 16+ years of overall experience in the software industry. 
             Currently at Bank of America, I specialize in full-stack development, delivering critical financial 
             technology solutions. My passion lies in solving complex problems through clean, efficient code 
             and scalable architecture.

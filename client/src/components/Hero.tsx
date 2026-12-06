@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import portrait from "@assets/generated_images/ajay-sharma-portrait.webp";
 
-const facts = ["16+ years IT", "Java & cloud", "Distributed systems", "Applied AI"];
+const facts = ["16+ years overall experience", "Java & cloud", "Distributed systems", "Applied AI"];
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
